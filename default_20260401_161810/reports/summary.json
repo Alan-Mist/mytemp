@@ -1,0 +1,108 @@
+[
+  {
+    "module": "RocketTile",
+    "timing_summary": {
+      "wns_ns": -3.174,
+      "tns_ns": -9380.585,
+      "whs_ns": 0.07,
+      "ths_ns": 0.0,
+      "tpws_ns": 0.0
+    },
+    "utilization": {
+      "bram_tile": 0,
+      "lut": 0,
+      "uram": 0,
+      "ramb36": 0,
+      "registers": null,
+      "ramb18": 0,
+      "dsp": 0
+    },
+    "critical_paths": [
+      {
+        "slack": "-3.174",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[125]/D",
+        "logic_levels": "19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)",
+        "data_path_delay_ns": "5.624"
+      },
+      {
+        "slack": "-3.120",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[126]/D",
+        "logic_levels": "19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)",
+        "data_path_delay_ns": "5.570"
+      },
+      {
+        "slack": "-3.103",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[129]/D",
+        "logic_levels": "20  (CARRY8=5 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT5=1)",
+        "data_path_delay_ns": "5.553"
+      },
+      {
+        "slack": "-2.993",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[124]/D",
+        "logic_levels": "19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)",
+        "data_path_delay_ns": "5.443"
+      },
+      {
+        "slack": "-2.968",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[123]/D",
+        "logic_levels": "18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)",
+        "data_path_delay_ns": "5.418"
+      },
+      {
+        "slack": "-2.931",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[128]/D",
+        "logic_levels": "19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT6=1)",
+        "data_path_delay_ns": "5.381"
+      },
+      {
+        "slack": "-2.910",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[127]/D",
+        "logic_levels": "19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT6=1)",
+        "data_path_delay_ns": "5.360"
+      },
+      {
+        "slack": "-2.890",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[122]/D",
+        "logic_levels": "18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)",
+        "data_path_delay_ns": "5.340"
+      },
+      {
+        "slack": "-2.872",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[121]/D",
+        "logic_levels": "18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)",
+        "data_path_delay_ns": "5.322"
+      },
+      {
+        "slack": "-2.856",
+        "status": "VIOLATED",
+        "source": "core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK",
+        "destination": "core/div/remainder_reg[117]/D",
+        "logic_levels": "18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)",
+        "data_path_delay_ns": "5.306"
+      }
+    ],
+    "files": {
+      "timing_summary": "RocketTile_timing_summary.rpt",
+      "utilization": "RocketTile_utilization.rpt",
+      "timing_paths": "RocketTile_timing_paths.rpt"
+    }
+  }
+]

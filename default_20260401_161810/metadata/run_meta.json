@@ -1,0 +1,12 @@
+{
+  "chipyard_root": "/home/kuanghaoran/chipyard-1.11/chipyard",
+  "config": "chipyard.MYU280RocketTunedConfig",
+  "modules": ["RocketTile"],
+  "vivado_bin": "/home/share/Xilinx/Vivado/2022.1/bin/vivado",
+  "vivado_version": "2022.1",
+  "part": "xcu280-fsvh2892-2L-e",
+  "board_part": "",
+  "clock_period_ns": 2.5,
+  "io_delay_ratio": 0.3,
+  "jobs": 4
+}

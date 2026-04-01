@@ -1,0 +1,978 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2022.1 (lin64) Build 3526262 Mon Apr 18 15:47:01 MDT 2022
+| Date              : Wed Apr  1 16:26:57 2026
+| Host              : graph-3 running 64-bit Ubuntu 20.04.6 LTS
+| Command           : report_timing -sort_by group -max_paths 10 -path_type full -file /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/reports/RocketTile_timing_paths.rpt
+| Design            : RocketTile
+| Device            : xcu280-fsvh2892
+| Speed File        : -2L  PRODUCTION 1.29 11-17-2020
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.174ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[125]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.624ns  (logic 4.300ns (76.458%)  route 1.324ns (23.542%))
+  Logic Levels:           19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     4.479 r  core/div/remainder_reg[128]_i_9/O[2]
+                         net (fo=1, unplaced)         0.187     4.666    core/div/remainder_reg[128]_i_9_n_13
+                         CARRY8 (Prop_CARRY8_S[0]_O[0])
+                                                      0.065     4.731 r  core/div/remainder_reg[128]_i_8/O[0]
+                         net (fo=3, unplaced)         0.191     4.922    core/div/remainder_reg[128]_i_8_n_15
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.959 r  core/div/remainder[128]_i_15/O
+                         net (fo=1, unplaced)         0.032     4.991    core/div/remainder[128]_i_15_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.140 r  core/div/remainder_reg[128]_i_3/O[4]
+                         net (fo=1, unplaced)         0.183     5.323    core/div/_prod_T_4[68]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.413 r  core/div/remainder[125]_i_2/O
+                         net (fo=1, unplaced)         0.185     5.598    core/div/remainder[125]_i_2_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     5.636 r  core/div/remainder[125]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.684    core/div/remainder[125]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[125]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[125]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.684    
+  -------------------------------------------------------------------
+                         slack                                 -3.174    
+
+Slack (VIOLATED) :        -3.120ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[126]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.570ns  (logic 4.335ns (77.828%)  route 1.235ns (22.172%))
+  Logic Levels:           19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     4.479 r  core/div/remainder_reg[128]_i_9/O[2]
+                         net (fo=1, unplaced)         0.187     4.666    core/div/remainder_reg[128]_i_9_n_13
+                         CARRY8 (Prop_CARRY8_S[0]_O[0])
+                                                      0.065     4.731 r  core/div/remainder_reg[128]_i_8/O[0]
+                         net (fo=3, unplaced)         0.191     4.922    core/div/remainder_reg[128]_i_8_n_15
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.959 r  core/div/remainder[128]_i_15/O
+                         net (fo=1, unplaced)         0.032     4.991    core/div/remainder[128]_i_15_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_O[5])
+                                                      0.184     5.175 r  core/div/remainder_reg[128]_i_3/O[5]
+                         net (fo=1, unplaced)         0.094     5.269    core/div/_prod_T_4[69]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.359 r  core/div/remainder[126]_i_2/O
+                         net (fo=1, unplaced)         0.185     5.544    core/div/remainder[126]_i_2_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     5.582 r  core/div/remainder[126]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.630    core/div/remainder[126]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[126]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[126]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.630    
+  -------------------------------------------------------------------
+                         slack                                 -3.120    
+
+Slack (VIOLATED) :        -3.103ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[129]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.553ns  (logic 4.401ns (79.254%)  route 1.152ns (20.746%))
+  Logic Levels:           20  (CARRY8=5 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT5=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     4.498 r  core/div/remainder_reg[128]_i_9/O[4]
+                         net (fo=1, unplaced)         0.183     4.681    core/div/remainder_reg[128]_i_9_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.718 r  core/div/remainder[128]_i_46/O
+                         net (fo=1, unplaced)         0.028     4.746    core/div/remainder[128]_i_46_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[4])
+                                                      0.167     4.913 r  core/div/remainder_reg[128]_i_8/O[4]
+                         net (fo=2, unplaced)         0.183     5.096    core/div/remainder_reg[128]_i_8_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.039     5.135 r  core/div/remainder[128]_i_11/O
+                         net (fo=1, unplaced)         0.022     5.157    core/div/remainder[128]_i_11_n_0
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     5.281 r  core/div/remainder_reg[128]_i_3/CO[7]
+                         net (fo=1, unplaced)         0.005     5.286    core/div/remainder_reg[128]_i_3_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     5.342 r  core/div/remainder_reg[129]_i_3/O[0]
+                         net (fo=1, unplaced)         0.185     5.527    core/div/_prod_T_4[72]
+                         LUT5 (Prop_LUT5_I4_O)        0.038     5.565 r  core/div/remainder[129]_i_2/O
+                         net (fo=1, unplaced)         0.048     5.613    core/div/remainder[129]_i_2_n_0
+                         FDRE                                         r  core/div/remainder_reg[129]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[129]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.613    
+  -------------------------------------------------------------------
+                         slack                                 -3.103    
+
+Slack (VIOLATED) :        -2.993ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[124]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.443ns  (logic 4.212ns (77.384%)  route 1.231ns (22.616%))
+  Logic Levels:           19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     4.479 r  core/div/remainder_reg[128]_i_9/O[2]
+                         net (fo=1, unplaced)         0.187     4.666    core/div/remainder_reg[128]_i_9_n_13
+                         CARRY8 (Prop_CARRY8_S[0]_O[0])
+                                                      0.065     4.731 r  core/div/remainder_reg[128]_i_8/O[0]
+                         net (fo=3, unplaced)         0.191     4.922    core/div/remainder_reg[128]_i_8_n_15
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.959 r  core/div/remainder[128]_i_15/O
+                         net (fo=1, unplaced)         0.032     4.991    core/div/remainder[128]_i_15_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_O[3])
+                                                      0.061     5.052 r  core/div/remainder_reg[128]_i_3/O[3]
+                         net (fo=1, unplaced)         0.090     5.142    core/div/_prod_T_4[67]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.232 r  core/div/remainder[124]_i_2/O
+                         net (fo=1, unplaced)         0.185     5.417    core/div/remainder[124]_i_2_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     5.455 r  core/div/remainder[124]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.503    core/div/remainder[124]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[124]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[124]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.503    
+  -------------------------------------------------------------------
+                         slack                                 -2.993    
+
+Slack (VIOLATED) :        -2.968ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[123]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.418ns  (logic 4.290ns (79.181%)  route 1.128ns (20.819%))
+  Logic Levels:           18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.178     4.445 r  core/div/remainder_reg[128]_i_33/O[4]
+                         net (fo=2, unplaced)         0.183     4.628    core/div/remainder_reg[128]_i_33_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.665 r  core/div/remainder[128]_i_37/O
+                         net (fo=1, unplaced)         0.029     4.694    core/div/remainder[128]_i_37_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.860 r  core/div/remainder_reg[128]_i_7/CO[7]
+                         net (fo=1, unplaced)         0.005     4.865    core/div/remainder_reg[128]_i_7_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     4.932 r  core/div/remainder_reg[128]_i_3/O[2]
+                         net (fo=1, unplaced)         0.185     5.117    core/div/_prod_T_4[66]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.207 r  core/div/remainder[123]_i_2/O
+                         net (fo=1, unplaced)         0.185     5.392    core/div/remainder[123]_i_2_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     5.430 r  core/div/remainder[123]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.478    core/div/remainder[123]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[123]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[123]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.478    
+  -------------------------------------------------------------------
+                         slack                                 -2.968    
+
+Slack (VIOLATED) :        -2.931ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[128]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.381ns  (logic 4.329ns (80.450%)  route 1.052ns (19.550%))
+  Logic Levels:           19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     4.498 r  core/div/remainder_reg[128]_i_9/O[4]
+                         net (fo=1, unplaced)         0.183     4.681    core/div/remainder_reg[128]_i_9_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.718 r  core/div/remainder[128]_i_46/O
+                         net (fo=1, unplaced)         0.028     4.746    core/div/remainder[128]_i_46_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[4])
+                                                      0.167     4.913 r  core/div/remainder_reg[128]_i_8/O[4]
+                         net (fo=2, unplaced)         0.183     5.096    core/div/remainder_reg[128]_i_8_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.039     5.135 r  core/div/remainder[128]_i_11/O
+                         net (fo=1, unplaced)         0.022     5.157    core/div/remainder[128]_i_11_n_0
+                         CARRY8 (Prop_CARRY8_S[7]_O[7])
+                                                      0.056     5.213 r  core/div/remainder_reg[128]_i_3/O[7]
+                         net (fo=1, unplaced)         0.090     5.303    core/div/_prod_T_4[71]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.393 r  core/div/remainder[128]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.441    core/div/remainder[128]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[128]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[128]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.441    
+  -------------------------------------------------------------------
+                         slack                                 -2.931    
+
+Slack (VIOLATED) :        -2.910ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[127]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.360ns  (logic 4.293ns (80.093%)  route 1.067ns (19.907%))
+  Logic Levels:           19  (CARRY8=4 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=2 LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     4.407 r  core/div/remainder_reg[128]_i_33/CO[7]
+                         net (fo=1, unplaced)         0.005     4.412    core/div/remainder_reg[128]_i_33_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     4.498 r  core/div/remainder_reg[128]_i_9/O[4]
+                         net (fo=1, unplaced)         0.183     4.681    core/div/remainder_reg[128]_i_9_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.037     4.718 r  core/div/remainder[128]_i_46/O
+                         net (fo=1, unplaced)         0.028     4.746    core/div/remainder[128]_i_46_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[2])
+                                                      0.058     4.804 r  core/div/remainder_reg[128]_i_8/O[2]
+                         net (fo=3, unplaced)         0.191     4.995    core/div/remainder_reg[128]_i_8_n_13
+                         LUT2 (Prop_LUT2_I1_O)        0.037     5.032 r  core/div/remainder[128]_i_13/O
+                         net (fo=1, unplaced)         0.029     5.061    core/div/remainder[128]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_O[6])
+                                                      0.131     5.192 r  core/div/remainder_reg[128]_i_3/O[6]
+                         net (fo=1, unplaced)         0.090     5.282    core/div/_prod_T_4[70]
+                         LUT6 (Prop_LUT6_I1_O)        0.090     5.372 r  core/div/remainder[127]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.420    core/div/remainder[127]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[127]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[127]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.420    
+  -------------------------------------------------------------------
+                         slack                                 -2.910    
+
+Slack (VIOLATED) :        -2.890ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[122]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.340ns  (logic 4.262ns (79.813%)  route 1.078ns (20.187%))
+  Logic Levels:           18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.178     4.445 r  core/div/remainder_reg[128]_i_33/O[4]
+                         net (fo=2, unplaced)         0.183     4.628    core/div/remainder_reg[128]_i_33_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.665 r  core/div/remainder[128]_i_37/O
+                         net (fo=1, unplaced)         0.029     4.694    core/div/remainder[128]_i_37_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.860 r  core/div/remainder_reg[128]_i_7/CO[7]
+                         net (fo=1, unplaced)         0.005     4.865    core/div/remainder_reg[128]_i_7_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.941 r  core/div/remainder_reg[128]_i_3/O[1]
+                         net (fo=1, unplaced)         0.135     5.076    core/div/_prod_T_4[65]
+                         LUT5 (Prop_LUT5_I3_O)        0.053     5.129 r  core/div/remainder[122]_i_3/O
+                         net (fo=1, unplaced)         0.185     5.314    core/div/remainder[122]_i_3_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     5.352 r  core/div/remainder[122]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.400    core/div/remainder[122]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[122]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[122]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.400    
+  -------------------------------------------------------------------
+                         slack                                 -2.890    
+
+Slack (VIOLATED) :        -2.872ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[121]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.322ns  (logic 4.242ns (79.707%)  route 1.080ns (20.293%))
+  Logic Levels:           18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[22])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[22]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<22>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[22]_P[22])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[22]
+                         net (fo=3, unplaced)         0.218     3.944    core/div/_prod_T_40__11_n_83
+                         LUT3 (Prop_LUT3_I0_O)        0.090     4.034 r  core/div/remainder[128]_i_79/O
+                         net (fo=1, unplaced)         0.233     4.267    core/div/remainder[128]_i_79_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.178     4.445 r  core/div/remainder_reg[128]_i_33/O[4]
+                         net (fo=2, unplaced)         0.183     4.628    core/div/remainder_reg[128]_i_33_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.665 r  core/div/remainder[128]_i_37/O
+                         net (fo=1, unplaced)         0.029     4.694    core/div/remainder[128]_i_37_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.860 r  core/div/remainder_reg[128]_i_7/CO[7]
+                         net (fo=1, unplaced)         0.005     4.865    core/div/remainder_reg[128]_i_7_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     4.921 r  core/div/remainder_reg[128]_i_3/O[0]
+                         net (fo=1, unplaced)         0.137     5.058    core/div/_prod_T_4[64]
+                         LUT5 (Prop_LUT5_I3_O)        0.053     5.111 r  core/div/remainder[121]_i_3/O
+                         net (fo=1, unplaced)         0.185     5.296    core/div/remainder[121]_i_3_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     5.334 r  core/div/remainder[121]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.382    core/div/remainder[121]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[121]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[121]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.382    
+  -------------------------------------------------------------------
+                         slack                                 -2.872    
+
+Slack (VIOLATED) :        -2.856ns  (required time - arrival time)
+  Source:                 core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            core/div/remainder_reg[117]/D
+                            (rising edge-triggered cell FDRE clocked by clock  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clock
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clock rise@2.500ns - clock rise@0.000ns)
+  Data Path Delay:        5.306ns  (logic 4.297ns (80.984%)  route 1.009ns (19.016%))
+  Logic Levels:           18  (CARRY8=3 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.040ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.060ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clock rise edge)      0.000     0.000 r  
+                         propagated clock network latency
+                                                      0.060     0.060    
+                         DSP_A_B_DATA                 0.000     0.060 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/CLK
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_CLK_B2_DATA[17])
+                                                      0.212     0.272 r  core/div/_prod_T_40__8/DSP_A_B_DATA_INST/B2_DATA[17]
+                         net (fo=1, unplaced)         0.000     0.272    core/div/_prod_T_40__8/DSP_A_B_DATA.B2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[17]_B2B1[17])
+                                                      0.073     0.345 r  core/div/_prod_T_40__8/DSP_PREADD_DATA_INST/B2B1[17]
+                         net (fo=1, unplaced)         0.000     0.345    core/div/_prod_T_40__8/DSP_PREADD_DATA.B2B1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[17]_V[43])
+                                                      0.609     0.954 f  core/div/_prod_T_40__8/DSP_MULTIPLIER_INST/V[43]
+                         net (fo=1, unplaced)         0.000     0.954    core/div/_prod_T_40__8/DSP_MULTIPLIER.V<43>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[43]_V_DATA[43])
+                                                      0.046     1.000 r  core/div/_prod_T_40__8/DSP_M_DATA_INST/V_DATA[43]
+                         net (fo=1, unplaced)         0.000     1.000    core/div/_prod_T_40__8/DSP_M_DATA.V_DATA<43>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[43]_ALU_OUT[47])
+                                                      0.571     1.571 f  core/div/_prod_T_40__8/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     1.571    core/div/_prod_T_40__8/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     1.693 r  core/div/_prod_T_40__8/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     1.707    core/div/_prod_T_40__9/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.253 f  core/div/_prod_T_40__9/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.253    core/div/_prod_T_40__9/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.375 r  core/div/_prod_T_40__9/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     2.389    core/div/_prod_T_40__10/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.546     2.935 f  core/div/_prod_T_40__10/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     2.935    core/div/_prod_T_40__10/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.057 r  core/div/_prod_T_40__10/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.071    core/div/_prod_T_40__11/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[18])
+                                                      0.546     3.617 f  core/div/_prod_T_40__11/DSP_ALU_INST/ALU_OUT[18]
+                         net (fo=1, unplaced)         0.000     3.617    core/div/_prod_T_40__11/DSP_ALU.ALU_OUT<18>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[18]_P[18])
+                                                      0.109     3.726 r  core/div/_prod_T_40__11/DSP_OUTPUT_INST/P[18]
+                         net (fo=4, unplaced)         0.171     3.897    core/div/_prod_T_40__11_n_87
+                         LUT3 (Prop_LUT3_I0_O)        0.110     4.007 r  core/div/remainder[128]_i_92/O
+                         net (fo=1, unplaced)         0.163     4.170    core/div/remainder[128]_i_92_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_O[4])
+                                                      0.146     4.316 r  core/div/remainder_reg[128]_i_34/O[4]
+                         net (fo=2, unplaced)         0.183     4.499    core/div/remainder_reg[128]_i_34_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.536 r  core/div/remainder[112]_i_18/O
+                         net (fo=1, unplaced)         0.029     4.565    core/div/remainder[112]_i_18_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.731 r  core/div/remainder_reg[112]_i_6/CO[7]
+                         net (fo=1, unplaced)         0.005     4.736    core/div/remainder_reg[112]_i_6_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     4.822 r  core/div/remainder_reg[128]_i_7/O[4]
+                         net (fo=1, unplaced)         0.183     5.005    core/div/_prod_T_4[60]
+                         LUT5 (Prop_LUT5_I3_O)        0.090     5.095 r  core/div/remainder[117]_i_3/O
+                         net (fo=1, unplaced)         0.185     5.280    core/div/remainder[117]_i_3_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     5.318 r  core/div/remainder[117]_i_1/O
+                         net (fo=1, unplaced)         0.048     5.366    core/div/remainder[117]_i_1_n_0
+                         FDRE                                         r  core/div/remainder_reg[117]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clock rise edge)      2.500     2.500 r  
+                         propagated clock network latency
+                                                      0.020     2.520    
+                         clock pessimism              0.000     2.520    
+                         clock uncertainty           -0.035     2.485    
+                         FDRE (Setup_FDRE_C_D)        0.025     2.510    core/div/remainder_reg[117]
+  -------------------------------------------------------------------
+                         required time                          2.510    
+                         arrival time                          -5.366    
+  -------------------------------------------------------------------
+                         slack                                 -2.856    
+
+
+
+

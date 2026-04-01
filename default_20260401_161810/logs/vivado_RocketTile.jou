@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2022.1 (64-bit)
+# SW Build 3526262 on Mon Apr 18 15:47:01 MDT 2022
+# IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+# Start of session at: Wed Apr  1 16:18:16 2026
+# Process ID: 2028352
+# Current directory: /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/run_sandbox_RocketTile
+# Command line: vivado -mode batch -notrace -source /home/kuanghaoran/chipyard-1.11/ooc_flow/scripts/vivado_ooc.tcl -log /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/logs/vivado_RocketTile.log -journal /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/logs/vivado_RocketTile.jou -tclargs RocketTile xcu280-fsvh2892-2L-e  /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810 /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/rtl_manifest.txt /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/constraints/ooc_clock.xdc 4
+# Log file: /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/logs/vivado_RocketTile.log
+# Journal file: /home/kuanghaoran/chipyard-1.11/mytemp/ooc_runs/default_20260401_161810/logs/vivado_RocketTile.jou
+# Running On: graph-3, OS: Linux, CPU Frequency: 2660.975 MHz, CPU Physical cores: 32, Host memory: 2164155 MB
+#-----------------------------------------------------------
+source /home/kuanghaoran/chipyard-1.11/ooc_flow/scripts/vivado_ooc.tcl -notrace
